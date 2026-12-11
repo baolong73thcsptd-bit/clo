@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chlorine (Cl) — Nguyên Tố Hóa Học Số 17</title>
+  <style>
+    :root {
+      --bg-dark: #070d09;
+      --card-bg: rgba(15, 28, 20, 0.78);
+      --cl-green: #a3e635;
+      --cl-yellow: #fde047;
+      --cl-cyan: #2dd4bf;
+      --cl-purple: #c084fc;
+      --text-main: #ecfdf5;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(163, 230, 53, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(163, 230, 53, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(253, 224, 71, 0.1), transparent 45%);
+      transition: background 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    body.bleach-mode {
+      --bg-dark: #0a1216;
+      --cl-green: #38bdf8;
+      --cl-yellow: #e0f2fe;
+      --border-glow: rgba(56, 189, 248, 0.5);
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(224, 242, 254, 0.15), transparent 45%);
+    }
+
+    header {
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-glow);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 13, 9, 0.85);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--cl-green);
+      text-shadow: 0 0 12px rgba(163, 230, 53, 0.5);
+    }
+
+    .badge-group {
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(163, 230, 53, 0.15);
+      border: 1px solid var(--cl-green);
+      color: var(--cl-yellow);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 20px 70px;
+    }
+
+    /* Hero section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Periodic Tile */
+    .element-tile {
+      width: 220px;
+      height: 240px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(22, 42, 28, 0.95), rgba(10, 18, 12, 0.98));
+      border: 2px solid var(--cl-green);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 30px rgba(163, 230, 53, 0.25), inset 0 0 16px rgba(163, 230, 53, 0.12);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--cl-yellow);
+    }
+
+    .tile-shells {
+      font-size: 0.78rem;
+      text-align: right;
+      line-height: 1.25;
+      color: var(--text-muted);
+    }
+
+    .tile-symbol {
+      font-size: 5rem;
+      font-weight: 900;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 18px var(--cl-green), 0 0 36px var(--cl-yellow);
+      line-height: 1;
+    }
+
+    .tile-bottom {
+      text-align: center;
+    }
+
+    .tile-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--cl-green);
+    }
+
+    .tile-mass {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Center Text */
+    .hero-info h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--cl-yellow), var(--cl-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-info p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button.sim-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--cl-green);
+      background: rgba(163, 230, 53, 0.12);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    button.sim-btn:hover, button.sim-btn.active {
+      background: var(--cl-green);
+      color: #070d09;
+      box-shadow: 0 0 18px var(--cl-green);
+    }
+
+    .sim-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--cl-yellow);
+      color: #e2e8f0;
+    }
+
+    /* Atom SVG */
+    .atom-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .atom-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .orbit-1 { transform-origin: 120px 120px; animation: spinSlow 6s linear infinite; }
+    .orbit-2 { transform-origin: 120px 120px; animation: spinReverse 11s linear infinite; }
+    .orbit-3 { transform-origin: 120px 120px; animation: spinSlow 16s linear infinite; }
+
+    /* Sections */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 34px 0 18px;
+      color: var(--cl-yellow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      background: var(--cl-green);
+      border-radius: 4px;
+      box-shadow: 0 0 10px var(--cl-green);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    table.specs {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.specs td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.94rem;
+    }
+
+    table.specs td:first-child {
+      color: var(--text-muted);
+      width: 48%;
+    }
+
+    table.specs td:last-child {
+      font-weight: 600;
+      text-align: right;
+      color: #f8fafc;
+    }
+
+    .eq-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      color: var(--cl-yellow);
+    }
+
+    .eq-desc {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .app-item h3 {
+      color: var(--cl-green);
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .app-item p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .warning-banner {
+      margin-top: 28px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fef08a;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">CHU KỲ 3 • NGUYÊN TỐ 17</div>
+    <div class="badge-group">Nhóm VIIA — Halogen</div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-grid">
+      <!-- Ô nguyên tố -->
+      <div class="element-tile" id="elementTile">
+        <div class="tile-top">
+          <span>17</span>
+          <div class="tile-shells">2<br>8<br>7</div>
+        </div>
+        <div class="tile-symbol" id="tileSymbol">Cl</div>
+        <div class="tile-bottom">
+          <div class="tile-name">CHLORINE (CLO)</div>
+          <div class="tile-mass">35,45 u</div>
+        </div>
+      </div>
+
+      <!-- Giới thiệu & Mô phỏng -->
+      <div class="hero-info">
+        <h1>Chlorine (Cl)</h1>
+        <p>
+          <strong>Chlorine (Clo)</strong> là phi kim điển hình thuộc nhóm Halogen, tồn tại ở điều kiện thường dưới dạng khí phân tử hai nguyên tử (<strong>Cl₂</strong>) màu vàng lục nhạt, mùi hắc xốc đặc trưng và có tính oxi hóa cực mạnh.
+        </p>
+
+        <div class="controls">
+          <button class="sim-btn active" id="btnGas" onclick="setMode('gas')">Khí Cl₂ Vàng Lục</button>
+          <button class="sim-btn" id="btnIon" onclick="setMode('ion')">Nhận 1e⁻ → Ion Cl⁻</button>
+          <button class="sim-btn" id="btnBleach" onclick="setMode('bleach')">Tẩy Màu & Khử Trùng</button>
+        </div>
+
+        <div class="sim-status" id="simStatus">
+          <strong>Trạng thái tự nhiên (Cl₂):</strong> Khí màu vàng lục, nặng gấp ~2,45 lần không khí, tan vừa phải trong nước tạo nước Clo.
+        </div>
+      </div>
+
+      <!-- Mô hình nguyên tử SVG -->
+      <div class="atom-box">
+        <svg width="240" height="240" viewBox="0 0 240 240" id="atomSvg">
+          <!-- Quỹ đạo -->
+          <circle cx="120" cy="120" r="36" fill="none" stroke="rgba(163,230,53,0.3)" stroke-width="1.2" />
+          <circle cx="120" cy="120" r="68" fill="none" stroke="rgba(163,230,53,0.3)" stroke-width="1.2" />
+          <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="1.4" stroke-dasharray="4 3" />
+
+          <!-- Hạt nhân -->
+          <circle cx="120" cy="120" r="18" fill="#a3e635" />
+          <text x="120" y="125" text-anchor="middle" fill="#070d09" font-weight="800" font-size="13">+17</text>
+
+          <!-- Lớp 1: 2e -->
+          <g class="orbit-1">
+            <circle cx="120" cy="84" r="4" fill="#fde047" />
+            <circle cx="120" cy="156" r="4" fill="#fde047" />
+          </g>
+
+          <!-- Lớp 2: 8e -->
+          <g class="orbit-2">
+            <circle cx="120" cy="52" r="4" fill="#2dd4bf" />
+            <circle cx="168" cy="72" r="4" fill="#2dd4bf" />
+            <circle cx="188" cy="120" r="4" fill="#2dd4bf" />
+            <circle cx="168" cy="168" r="4" fill="#2dd4bf" />
+            <circle cx="120" cy="188" r="4" fill="#2dd4bf" />
+            <circle cx="72" cy="168" r="4" fill="#2dd4bf" />
+            <circle cx="52" cy="120" r="4" fill="#2dd4bf" />
+            <circle cx="72" cy="72" r="4" fill="#2dd4bf" />
+          </g>
+
+          <!-- Lớp 3: 7e + 1e nhận thêm (ẩn mặc định) -->
+          <g class="orbit-3">
+            <circle cx="120" cy="20" r="4.5" fill="#a3e635" />
+            <circle cx="190" cy="50" r="4.5" fill="#a3e635" />
+            <circle cx="220" cy="120" r="4.5" fill="#a3e635" />
+            <circle cx="190" cy="190" r="4.5" fill="#a3e635" />
+            <circle cx="120" cy="220" r="4.5" fill="#a3e635" />
+            <circle cx="50" cy="190" r="4.5" fill="#a3e635" />
+            <circle cx="20" cy="120" r="4.5" fill="#a3e635" />
+            <!-- Electron thứ 8 (bổ sung khi ở chế độ Ion Cl-) -->
+            <circle id="extraElectron" cx="50" cy="50" r="5.5" fill="#f43f5e" opacity="0" />
+          </g>
+        </svg>
+        <div class="atom-caption" id="atomCaption">Cấu hình electron: [Ne] 3s² 3p⁵ (7e lớp ngoài)</div>
+      </div>
+    </section>
+
+    <!-- Thông số & Tính chất hóa học -->
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="section-title" style="margin-top:0">Thông Số Vật Lý & Hóa Học</h2>
+        <table class="specs">
+          <tr><td>Ký hiệu & Số hiệu nguyên tử</td><td>Cl (Z = 17)</td></tr>
+          <tr><td>Nguyên tử khối trung bình</td><td>35,45 u (³⁵Cl: 75,77%; ³⁷Cl: 24,23%)</td></tr>
+          <tr><td>Vị trí bảng tuần hoàn</td><td>Chu kỳ 3, Nhóm VIIA (Halogen)</td></tr>
+          <tr><td>Độ âm điện (Pauling)</td><td>3,16 (Rất cao)</td></tr>
+          <tr><td>Số oxi hóa phổ biến</td><td>-1, +1, +3, +5, +7</td></tr>
+          <tr><td>Nhiệt độ nóng chảy</td><td>-101,5 °C</td></tr>
+          <tr><td>Nhiệt độ sôi</td><td>-34,04 °C</td></tr>
+          <tr><td>Tỷ khối so với không khí</td><td>~2,45 (Nặng hơn không khí)</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="margin-top:0">Phương Trình Phản Ứng Tiêu Biểu</h2>
+        <div class="eq-box">
+          2Na + Cl₂ → 2NaCl
+          <span class="eq-desc">Tác dụng mãnh liệt với kim loại tạo muối clorua bền vững.</span>
+        </div>
+        <div class="eq-box">
+          H₂ + Cl₂ —(ánh sáng)→ 2HCl
+          <span class="eq-desc">Phản ứng nổ khi chiếu sáng tạo khí hiđro clorua.</span>
+        </div>
+        <div class="eq-box">
+          Cl₂ + H₂O ⇌ HCl + HClO
+          <span class="eq-desc">Tạo axit hipoclorơ (HClO) có tính oxi hóa mạnh giúp tẩy màu, diệt khuẩn.</span>
+        </div>
+        <div class="eq-box">
+          Cl₂ + 2NaOH → NaCl + NaClO + H₂O
+          <span class="eq-desc">Điều chế nước Javen dùng trong tẩy rửa và khử trùng.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ứng dụng & Lịch sử -->
+    <h2 class="section-title">Ứng Dụng Thực Tiễn & Lịch Sử Khám Phá</h2>
+    <div class="app-grid">
+      <div class="card app-item">
+        <h3>Khử Trùng Nước Sinh Hoạt</h3>
+        <p>Clo và các hợp chất của nó được dùng rộng rãi để diệt vi khuẩn trong hệ thống cấp nước đô thị và hồ bơi.</p>
+      </div>
+      <div class="card app-item">
+        <h3>Sản Xuất Nhựa PVC</h3>
+        <p>Nguyên liệu thiết yếu để tổng hợp Polyvinyl Clorua (PVC) dùng làm ống dẫn nước, vỏ dây cáp và vật liệu xây dựng.</p>
+      </div>
+      <div class="card app-item">
+        <h3>Hóa Chất & Dược Phẩm</h3>
+        <p>Tham gia sản xuất axit clohiđric (HCl), chất tẩy trắng giấy, vải sợi và hơn 80% dược phẩm tổng hợp hiện đại.</p>
+      </div>
+      <div class="card app-item">
+        <h3>Lịch Sử Khám Phá (1774)</h3>
+        <p>Nhà hóa học Thụy Điển <strong>Carl Wilhelm Scheele</strong> điều chế khí Clo lần đầu năm 1774; đến năm 1810, <strong>Humphry Davy</strong> chứng minh đây là một nguyên tố hóa học độc lập.</p>
+      </div>
+    </div>
+
+    <div class="warning-banner">
+      <strong>Lưu ý an toàn hóa học:</strong> Khí Clo (Cl₂) rất độc, gây kích ứng mạnh đường hô hấp và niêm mạc mắt. Không bao giờ trộn nước tẩy chứa Clo (NaClO) với chất tẩy rửa chứa amoniac hoặc axit mạnh vì sẽ giải phóng khí độc.
+    </div>
+  </main>
+
+  <footer>
+    Tài liệu trực quan Chu kỳ 3 • Nguyên tố Chlorine (Cl, Z = 17)
+  </footer>
+
+  <script>
+    function setMode(mode) {
+      const body = document.body;
+      const symbol = document.getElementById('tileSymbol');
+      const status = document.getElementById('simStatus');
+      const extraE = document.getElementById('extraElectron');
+      const caption = document.getElementById('atomCaption');
+
+      document.querySelectorAll('.sim-btn').forEach(btn => btn.classList.remove('active'));
+      body.classList.remove('bleach-mode');
+      extraE.setAttribute('opacity', '0');
+
+      if (mode === 'gas') {
+        document.getElementById('btnGas').classList.add('active');
+        symbol.textContent = 'Cl';
+        caption.textContent = 'Cấu hình electron: [Ne] 3s² 3p⁵ (7e lớp ngoài)';
+        status.innerHTML = '<strong>Trạng thái tự nhiên (Cl₂):</strong> Khí màu vàng lục, nặng gấp ~2,45 lần không khí, tan vừa phải trong nước tạo nước Clo.';
+      } else if (mode === 'ion') {
+        document.getElementById('btnIon').classList.add('active');
+        symbol.textContent = 'Cl⁻';
+        extraE.setAttribute('opacity', '1');
+        caption.textContent = 'Cấu hình ion Cl⁻: [Ne] 3s² 3p⁶ (Bền vững như Argon)';
+        status.innerHTML = '<strong>Tính oxi hóa mạnh (Cl + 1e⁻ → Cl⁻):</strong> Nguyên tử Clo dễ dàng thu thêm 1 electron để đạt lớp vỏ bão hòa 8 electron.';
+      } else if (mode === 'bleach') {
+        document.getElementById('btnBleach').classList.add('active');
+        body.classList.add('bleach-mode');
+        symbol.textContent = 'HClO';
+        caption.textContent = 'Phản ứng tạo axit hipoclorơ (HClO) phá hủy sắc tố & vi khuẩn';
+        status.innerHTML = '<strong>Hiệu ứng tẩy màu & sát khuẩn:</strong> Trong nước, Cl₂ tạo ra HClO giải phóng oxi nguyên tử [O], giúp làm trắng vải và khử trùng nước.';
+      }
+    }
+  </script>
+</body>
+</html>
